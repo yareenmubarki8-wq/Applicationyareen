@@ -53,28 +53,33 @@ public class UserRepository {
     public LiveData<MyUser> login(String email, String password) {
         // المرحلة 1: إنشاء كائن LiveData قابل للتعديل لإرسال النتيجة لاحقاً
         MutableLiveData<MyUser> userLiveData = new MutableLiveData<>();
+
         // المرحلة 3: محاولة تسجيل الدخول في Firebase Authentication
         mAuth.signInWithEmailAndPassword(email, password).addOnCompleteListener(task -> {
             //هل تم الدخول بنجاح؟
             if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
                 // المرحلة 4: استخراج UID الخاص بالمستخدم الذي سجل دخوله بنجاح
                 String uid = mAuth.getCurrentUser().getUid();
+
                 // المرحلة 5: جلب بيانات المستخدم الكاملة من Firestore
-                // المستند يُقرأ من مجموعة "users" باستخدام الـ UID كمعرّف
                 db.collection("users").document(uid).get()
                         .addOnCompleteListener(firestoreTask -> {
                             if (firestoreTask.isSuccessful() && firestoreTask.getResult() != null &&
                                     firestoreTask.getResult().exists()) {
                                 // المرحلة 6أ: المستند موجود - تحويله إلى كائن MyUser وإرساله
                                 MyUser fetchedUser = firestoreTask.getResult().toObject(MyUser.class);
-                                userLiveData.setValue(fetchedUser);//هذه النتيجة ستصل لجواب ال observe
+                                userLiveData.setValue(fetchedUser);
                             } else {
                                 // المرحلة 6ب: فشل الجلب أو المستند غير موجود - إرسال null
-                                userLiveData.setValue(null);//هذه النتيجة ستصل لجواب ال observe
-
-
+                                userLiveData.setValue(null);
                             }
                         });
-
-
+            } else {
+                // (تصحيح) إرسال null في حال كان الإيميل أو كلمة المرور خاطئة
+                userLiveData.setValue(null);
             }
+        }); // (تصحيح) إغلاق القوس والفاصلة المنقوطة بشكل صحيح هنا
+
+        // (تصحيح) إرجاع الـ LiveData للواجهة
+        return userLiveData;
+    }}

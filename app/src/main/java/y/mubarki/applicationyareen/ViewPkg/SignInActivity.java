@@ -102,13 +102,7 @@ public class SignInActivity extends AppCompatActivity {
             etPassword.requestFocus();
             return;
         }
-        MyUser user = userViewModel.login(email, password);
-        if (user != null) {
-            Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(SignInActivity.this, YourTaskActivity.class);
-            startActivity(intent);
-            finish();
-        } else {
+  else {
             etPassword.setError("invalid account");
             etPassword.requestFocus();
             Toast.makeText(this, "invalid account", Toast.LENGTH_SHORT).show();

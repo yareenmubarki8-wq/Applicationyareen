@@ -23,11 +23,11 @@ public class UserViewModel extends AndroidViewModel {
     }
 
 
-    public MyUser login(String email, String password) {
+    public LiveData<MyUser> login(String email, String password) {
         return repository.login(email, password);
     }
-public MyUser registerUser(MyUser user){
-
+public LiveData<MyUser> registerUser(MyUser user){
+return repository.registerUser(user);
 }
 
 }
