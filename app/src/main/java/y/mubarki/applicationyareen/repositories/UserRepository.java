@@ -37,7 +37,7 @@ public class UserRepository {
                         // المرحلة 4: استخراج UID الخاص بالمستخدم الجديد من Firebase Auth
                         FirebaseUser firebaseUser = mAuth.getCurrentUser();
                         String uid = firebaseUser.getUid();
-                        user.setKeyid(uid); // حفظ الـ UID داخل كائن المستخدم
+                        user.setId(uid); // حفظ الـ UID داخل كائن المستخدم
                         // المرحلة 5: حفظ بيانات المستخدم كاملة في Firestore ضمن مجموعة "users"
                         // المستند يُنشأ بنفس الـ UID لضمان الربط بين Auth و Firestore
                         db.collection("users").document(uid).set(user)
@@ -82,4 +82,7 @@ public class UserRepository {
 
         // (تصحيح) إرجاع الـ LiveData للواجهة
         return userLiveData;
-    }}
+    }
+
+
+}

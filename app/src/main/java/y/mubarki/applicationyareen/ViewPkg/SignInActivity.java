@@ -54,31 +54,7 @@ public class SignInActivity extends AppCompatActivity {
         btnAppleSignIn = findViewById(R.id.btnAppleSignIn);
 
         btnSignIn.setOnClickListener(v -> {
-            userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
-
-
-            String email = etEmail.getText().toString().trim();
-            String password = etPassword.getText().toString().trim();
-
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "رجاءً أدخل البريد الإلكتروني وكلمة المرور", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            MyUser user = userQuery.checkEmailPassw(email, password);
-            if (user != null) {
-                if (cbRememberMe.isChecked()) {
-                    Toast.makeText(this, "Remember me", Toast.LENGTH_SHORT).show();
-                }
-                Toast.makeText(this, "Signed In ", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(SignInActivity.this, YourTaskActivity.class);
-                startActivity(intent);
-                finish();
-            } else {
-                etPassword.setError("invalid account");
-                etPassword.requestFocus();
-                Toast.makeText(this, "invalid account", Toast.LENGTH_SHORT).show();
-            }
+              signInUser();
         });
 
         tvForgotPassword.setOnClickListener(v -> {
@@ -98,17 +74,19 @@ public class SignInActivity extends AppCompatActivity {
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
         if (email.isEmpty()){
-            etPassword.setError("Password is required");
-            etPassword.requestFocus();
+            etEmail.setError("Email is requierd");
+            etEmail.requestFocus();
             return;
         }
-  else {
-            etPassword.setError("invalid account");
+        if (password.isEmpty()){
+
+            etPassword.setError("password is required");
             etPassword.requestFocus();
-            Toast.makeText(this, "invalid account", Toast.LENGTH_SHORT).show();
         }
-
-
+     else {
+Intent intent= new Intent(SignInActivity.this , YourTaskActivity.class);
+  startActivity(intent);
+  finish();
     }
-}
+}}
 

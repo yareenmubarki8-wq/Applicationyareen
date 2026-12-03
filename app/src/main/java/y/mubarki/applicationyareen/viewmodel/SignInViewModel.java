@@ -14,22 +14,17 @@ import y.mubarki.applicationyareen.repositories.TaskRepository;
 import y.mubarki.applicationyareen.repositories.UserRepository;
 
 public class SignInViewModel extends AndroidViewModel {
-    private final UserRepository repository;
-    private final LiveData<List<MyUser>> allUsers;
+    public  UserRepository repository;
+    public  LiveData<List<MyUser>> allUsers;
 
     public SignInViewModel(@NonNull Application application) {
 
         super(application);
         repository = new UserRepository(application);
-        allUsers = repository.getallUsers();
+
     }
-    public LiveData<List<MyUser>> getAllUsers() {
-        return allUsers;
-    }
-    public LiveData<List<MyUser>>getUsersByUserId(long userId){
-        return repository.getUsersByUserId(userId);
-    }
-    public LiveData<MyUser> getUserById(long userId) {
-        return repository.getUserById(userId);
-    }
+
+    public LiveData<MyUser> registerUser(MyUser user){ return repository.registerUser(user);}
+
+    public LiveData<MyUser> login(String email, String password){ return repository.login(email, password);}
 }

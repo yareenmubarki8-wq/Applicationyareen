@@ -13,7 +13,7 @@ import y.mubarki.applicationyareen.Model.mysubjectstable.MySubjectQuery;
 import y.mubarki.applicationyareen.Model.mytasksTable.MyTask;
 import y.mubarki.applicationyareen.Model.mytasksTable.MyTaskQuery;
 
-@Database(entities = {MyUser.class, MySubject.class, MyTask.class}, version = 1)
+@Database(entities = {MyUser.class, MySubject.class, MyTask.class}, version = 2)
 /**
  * الفئة المسؤولة عن بناء قاعدة البيانات بكل جداولها
  * وتوفر لنا كائن للتعامل مع قاعدة البيانات

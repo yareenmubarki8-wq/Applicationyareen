@@ -49,6 +49,8 @@ public class SignUpActivity extends AppCompatActivity {
         btnRegister = findViewById(R.id.btnRegister);
 
         btnRegister.setOnClickListener(v -> {
+
+            private void SignUpUser(){
             String fullName = etFullName.getText().toString().trim();
             String email = etEmail.getText().toString().trim();
             String password = etPassword.getText().toString().trim();
@@ -75,6 +77,8 @@ public class SignUpActivity extends AppCompatActivity {
                 return;
             }
 
+            if (!password.matches(".*[0-9]"))
+                etPassword.setError("password must contain");
             // Save new user into Room Database
             MyUser user = new MyUser();
             user.setFullName(fullName);
@@ -82,7 +86,6 @@ public class SignUpActivity extends AppCompatActivity {
             user.passw = password;
             user.phone = phone;
 
-            userRepository.insert(user);
 
             // Show confirmation toast message to user
             Toast.makeText(this, "Account created successfully! Welcome, " + fullName, Toast.LENGTH_LONG).show();
