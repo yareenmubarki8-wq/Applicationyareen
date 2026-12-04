@@ -56,8 +56,44 @@ public class AddTaskActivity extends AppCompatActivity {
         cbFood = findViewById(R.id.cbFood);
         btnSavePreferences = findViewById(R.id.btnSavePreferences);
 
-        // Setup Currency Dropdown Adapter
-        String[] currencies = new String[]{"USD ($)", "EUR (€)", "SAR (ر.س)", "AED (د.إ)", "JOD (د.أ)"};
+        // Setup Comprehensive World Currencies List Adapter
+        String[] currencies = new String[]{
+                "USD ($) - دولار أمريكي",
+                "EUR (€) - يورو أوروبي",
+                "SAR (ر.س) - ريال سعودي",
+                "AED (د.إ) - درهم إماراتي",
+                "KWD (د.ك) - دينار كويتي",
+                "QAR (ر.ق) - ريال قطري",
+                "BHD (د.ب) - دينار بحريني",
+                "OMR (ر.ع) - ريال عماني",
+                "JOD (د.أ) - دينار أردني",
+                "EGP (ج.م) - جنيه مصري",
+                "GBP (£) - جنيه إسترليني",
+                "CAD ($) - دولار كندي",
+                "AUD ($) - دولار أسترالي",
+                "CHF (CHF) - فرنك سويسري",
+                "JPY (¥) - ين ياباني",
+                "CNY (¥) - يوان صيني",
+                "INR (₹) - روبية هندية",
+                "TRY (₺) - ليرة تركية",
+                "MAD (د.م) - درهم مغربي",
+                "TND (د.ت) - دينار تونسي",
+                "DZD (د.ج) - دينار جزائري",
+                "IQD (ع.د) - دينار عراقي",
+                "LBP (ل.ل) - ليرة لبنانية",
+                "LYD (د.ل) - دينار ليبي",
+                "SDG (ج.س) - جنيه سوداني",
+                "YER (ر.ي) - ريال يمني",
+                "SGD ($) - دولار سنغافوري",
+                "NZD ($) - دولار نيوزيلندي",
+                "KRW (₩) - وون كوري جنوبي",
+                "THB (฿) - بات تايلاندي",
+                "MYR (RM) - رينغيت ماليزي",
+                "IDR (Rp) - روبية إندونيسية",
+                "BRL (R$) - ريال البرازيل",
+                "MXN ($) - بيزو مكسيكي",
+                "ZAR (R) - راند جنوب أفريقي"
+        };
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, currencies);
         if (spCurrency != null) {
             spCurrency.setAdapter(adapter);
