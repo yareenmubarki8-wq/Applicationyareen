@@ -81,14 +81,6 @@
                     app:boxStrokeColor="#38BDF8"
                     app:hintTextColor="#38BDF8">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etBudget"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="numberDecimal"
-                        android:padding="16dp"
-                        android:textColor="#FFFFFF"
-                        android:textColorHint="#93C5FD" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Currency Spinner -->
@@ -273,6 +265,15 @@
                 app:iconGravity="textStart"
                 app:iconPadding="10dp"
                 app:iconTint="@android:color/white" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etBudget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:padding="16dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#93C5FD" />
 
         </LinearLayout>
 
