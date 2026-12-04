@@ -3,6 +3,7 @@ package y.mubarki.applicationyareen.ViewPkg;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -26,6 +27,7 @@ public class SignUpActivity extends AppCompatActivity {
     private Button btnRegister;
     private UserRepository userRepository;
     private UserViewModel userViewModel;
+    private CheckBox cbTerms;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,54 +50,60 @@ public class SignUpActivity extends AppCompatActivity {
         etPhoneNumber = findViewById(R.id.etPhoneNumber);
         btnRegister = findViewById(R.id.btnRegister);
 
-        btnRegister.setOnClickListener(v -> {
+        // The click listener just calls the method below
+        btnRegister.setOnClickListener(v -> signUpUser());
+    }
 
-            private void SignUpUser(){
-            String fullName = etFullName.getText().toString().trim();
-            String email = etEmail.getText().toString().trim();
-            String password = etPassword.getText().toString().trim();
-            String phone = etPhoneNumber.getText().toString().trim();
+    // The method is correctly placed outside of onCreate()
+    private void signUpUser() {
+        String fullName = etFullName.getText().toString().trim();
+        String email = etEmail.getText().toString().trim();
+        String password = etPassword.getText().toString().trim();
+        String phone = etPhoneNumber.getText().toString().trim();
 
-            if (fullName.isEmpty()) {
-                etFullName.setError("Full Name is required");
-                etFullName.requestFocus();
-                return;
-            }
-            if (email.isEmpty()) {
-                etEmail.setError("Email is required");
-                etEmail.requestFocus();
-                return;
-            }
-            if (password.isEmpty()) {
-                etPassword.setError("Password is required");
-                etPassword.requestFocus();
-                return;
-            }
-            if (phone.isEmpty()) {
-                etPhoneNumber.setError("Phone Number is required");
-                etPhoneNumber.requestFocus();
-                return;
-            }
+        if (fullName.isEmpty()) {
+            etFullName.setError("Full Name is required");
+            etFullName.requestFocus();
+            return;
+        }
+        if (email.isEmpty()) {
+            etEmail.setError("Email is required");
+            etEmail.requestFocus();
+            return;
+        }
+        if (password.isEmpty()) {
+            etPassword.setError("Password is required");
+            etPassword.requestFocus();
+            return;
+        }
+        if (phone.isEmpty()) {
+            etPhoneNumber.setError("Phone Number is required");
+            etPhoneNumber.requestFocus();
+            return;
+        }
+        if (!password.matches(".*[0-9].*")) {
+            etPassword.setError("Password must contain at least one number");
+            etPassword.requestFocus();
+            return;
+        }
+        if (cbTerms != null && !cbTerms.isChecked()) {
+            Toast.makeText(this, "Please accept the terms and conditions", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-            if (!password.matches(".*[0-9]"))
-                etPassword.setError("password must contain");
-            // Save new user into Room Database
-            MyUser user = new MyUser();
-            user.setFullName(fullName);
-            user.email = email;
-            user.passw = password;
-            user.phone = phone;
+        MyUser user = new MyUser();
+        user.setFullName(fullName);
+        user.email = email;
+        user.passw = password;
+        user.phone = phone;
 
+        // Called on the userViewModel object, not the class statically
+        userViewModel.registerUser(user);
 
-            // Show confirmation toast message to user
-            Toast.makeText(this, "Account created successfully! Welcome, " + fullName, Toast.LENGTH_LONG).show();
+        Toast.makeText(this, "Account created successfully! Welcome, " + fullName, Toast.LENGTH_LONG).show();
 
-            // Navigate to MainActivity2
-            Intent intent = new Intent(SignUpActivity.this, YourTaskActivity.class);
-            intent.putExtra("userName", fullName);
-            intent.putExtra("userEmail", email);
-            startActivity(intent);
-            finish();
-        });
+        Intent intent = new Intent(SignUpActivity.this, YourTaskActivity.class);
+        startActivity(intent);
+        finish();
     }
 }
