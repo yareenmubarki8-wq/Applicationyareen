@@ -20,13 +20,13 @@
         <!-- Header Illustration -->
         <ImageView
             android:id="@+id/imgAddTaskLogo"
-            android:layout_width="130dp"
-            android:layout_height="130dp"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="16dp"
             android:contentDescription="تفضيلات السفر"
             android:scaleType="centerInside"
-            android:src="@drawable/ic_add_task_illustration" />
+            android:src="@drawable/ic_travel_preferences_header" />
 
         <!-- Floating Dark Blue Form Card -->
         <LinearLayout

@@ -1,0 +1,60 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Outer Decorative Glow Circle -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M50,8 A42,42 0 1,0 50,92 A42,42 0 1,0 50,8" />
+
+    <!-- Outer Cyan Ring -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:pathData="M50,12 A38,38 0 1,0 50,88 A38,38 0 1,0 50,12" />
+
+    <!-- Suitcase Body -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M30,42 H70 C72.2,42 74,43.8 74,46 V74 C74,76.2 72.2,78 70,78 H30 C27.8,78 26,76.2 26,74 V46 C26,43.8 27.8,42 30,42 Z" />
+
+    <!-- Suitcase Front Inner Panel -->
+    <path
+        android:fillColor="#152238"
+        android:pathData="M30,48 H70 V72 H30 Z" />
+
+    <!-- Suitcase Handle -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M42,42 V34 C42,31.8 43.8,30 46,30 H54 C56.2,30 58,31.8 58,34 V42" />
+
+    <!-- Suitcase Straps -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M38,42 H42 V78 H38 Z M58,42 H62 V78 H58 Z" />
+
+    <!-- Passport / Location Badge Floating Above -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M50,18 C43.5,18 39,22.5 39,29 C39,37 50,48 50,48 C50,48 61,37 61,29 C61,22.5 56.5,18 50,18 Z" />
+
+    <!-- Inner White Circle in Location Badge -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,29 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+
+    <!-- Decorative Stars / Compass Sparkles -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M24,28 L26,32 L30,34 L26,36 L24,40 L22,36 L18,34 L22,32 Z" />
+    <path
+        android:fillColor="#7DD3FC"
+        android:pathData="M76,62 L75.5,65 L80.5,66.5 L77.5,68 L76,71 L74.5,68 L71.5,66.5 L74.5,65 Z" />
+
+</vector>
