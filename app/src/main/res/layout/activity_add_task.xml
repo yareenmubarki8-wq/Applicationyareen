@@ -169,6 +169,7 @@
 
             <!-- Travel Date Picker Field -->
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilTravelDate"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -180,6 +181,9 @@
                 app:boxCornerRadiusTopEnd="14dp"
                 app:boxCornerRadiusTopStart="14dp"
                 app:boxStrokeColor="#38BDF8"
+                app:endIconDrawable="@drawable/ic_calendar"
+                app:endIconMode="custom"
+                app:endIconTint="#38BDF8"
                 app:hintTextColor="#38BDF8">
 
                 <com.google.android.material.textfield.TextInputEditText

@@ -1,6 +1,5 @@
 package y.mubarki.applicationyareen.ViewPkg;
 
-import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
@@ -15,14 +14,20 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import java.util.Calendar;
+import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.textfield.TextInputLayout;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
+import java.util.TimeZone;
 
 import y.mubarki.applicationyareen.R;
 
 public class AddTaskActivity extends AppCompatActivity {
 
     private EditText etBudget, etNumDays, etNumTravelers, etTravelDate;
+    private TextInputLayout tilTravelDate;
     private AutoCompleteTextView spCurrency;
     private CheckBox cbRelaxation, cbAdventure, cbCulture, cbFood;
     private Button btnSavePreferences;
@@ -44,6 +49,7 @@ public class AddTaskActivity extends AppCompatActivity {
         etNumDays = findViewById(R.id.etNumDays);
         etNumTravelers = findViewById(R.id.etNumTravelers);
         etTravelDate = findViewById(R.id.etTravelDate);
+        tilTravelDate = findViewById(R.id.tilTravelDate);
         cbRelaxation = findViewById(R.id.cbRelaxation);
         cbAdventure = findViewById(R.id.cbAdventure);
         cbCulture = findViewById(R.id.cbCulture);
@@ -57,9 +63,12 @@ public class AddTaskActivity extends AppCompatActivity {
             spCurrency.setAdapter(adapter);
         }
 
-        // Calendar DatePicker Dialog for Travel Date
+        // Trigger Calendar DatePicker when tapping the text field or calendar icon
         if (etTravelDate != null) {
-            etTravelDate.setOnClickListener(v -> showDatePicker());
+            etTravelDate.setOnClickListener(v -> showMaterialDatePicker());
+        }
+        if (tilTravelDate != null) {
+            tilTravelDate.setEndIconOnClickListener(v -> showMaterialDatePicker());
         }
 
         // Save Preferences Button Click
@@ -68,18 +77,25 @@ public class AddTaskActivity extends AppCompatActivity {
         }
     }
 
-    private void showDatePicker() {
-        Calendar calendar = Calendar.getInstance();
-        int year = calendar.get(Calendar.YEAR);
-        int month = calendar.get(Calendar.MONTH);
-        int day = calendar.get(Calendar.DAY_OF_MONTH);
+    private void showMaterialDatePicker() {
+        MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
+                .setTitleText("اختر تاريخ السفر")
+                .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
+                .build();
 
-        DatePickerDialog datePickerDialog = new DatePickerDialog(this, (view, selectedYear, selectedMonth, selectedDay) -> {
-            String selectedDate = String.format(Locale.getDefault(), "%04d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay);
-            etTravelDate.setText(selectedDate);
-        }, year, month, day);
+        datePicker.addOnPositiveButtonClickListener(selection -> {
+            TimeZone timeZone = TimeZone.getDefault();
+            long offset = timeZone.getOffset(selection);
+            Date date = new Date(selection - offset);
 
-        datePickerDialog.show();
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+            String formattedDate = sdf.format(date);
+            if (etTravelDate != null) {
+                etTravelDate.setText(formattedDate);
+            }
+        });
+
+        datePicker.show(getSupportFragmentManager(), "MATERIAL_DATE_PICKER");
     }
 
     private void savePreferences() {
@@ -106,6 +122,7 @@ public class AddTaskActivity extends AppCompatActivity {
         }
         if (travelDate.isEmpty()) {
             Toast.makeText(this, "يرجى تحديد موعد السفر", Toast.LENGTH_SHORT).show();
+            showMaterialDatePicker();
             return;
         }
 
