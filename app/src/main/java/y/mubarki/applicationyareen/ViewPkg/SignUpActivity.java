@@ -34,6 +34,7 @@ public class SignUpActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_signup);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -49,12 +50,12 @@ public class SignUpActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         etPhoneNumber = findViewById(R.id.etPhoneNumber);
         btnRegister = findViewById(R.id.btnRegister);
+        // إذا كان لديك CheckBox في الواجهة تأكد من ربطه هنا، مثلاً:
+        // cbTerms = findViewById(R.id.cbTerms);
 
-        // The click listener just calls the method below
         btnRegister.setOnClickListener(v -> signUpUser());
     }
 
-    // The method is correctly placed outside of onCreate()
     private void signUpUser() {
         String fullName = etFullName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
@@ -97,13 +98,23 @@ public class SignUpActivity extends AppCompatActivity {
         user.passw = password;
         user.phone = phone;
 
-        // Called on the userViewModel object, not the class statically
-        userViewModel.registerUser(user);
+        // إرسال طلب التسجيل ومراقبة النتيجة من Firebase
+        userViewModel.registerUser(user).observe(this, registeredUser -> {
+            if (registeredUser != null) {
+                String welcomeMsg = "Account created successfully!";
+                if (registeredUser.getFullName() != null) {
+                    welcomeMsg += " Welcome, " + registeredUser.getFullName();
+                }
+                Toast.makeText(SignUpActivity.this, welcomeMsg, Toast.LENGTH_LONG).show();
 
-        Toast.makeText(this, "Account created successfully! Welcome, " + fullName, Toast.LENGTH_LONG).show();
+                // الانتقال للشاشة التالية فقط بعد التأكد من نجاح التسجيل
+                Intent intent = new Intent(SignUpActivity.this, YourTaskActivity.class);
+                startActivity(intent);
+                finish();
+            } else {
+                Toast.makeText(SignUpActivity.this, "Registration failed. Try again.", Toast.LENGTH_LONG).show();
+            }
+        });
 
-        Intent intent = new Intent(SignUpActivity.this, YourTaskActivity.class);
-        startActivity(intent);
-        finish();
     }
 }
