@@ -39,6 +39,8 @@ public class YourTaskActivity extends AppCompatActivity {
         tvWelcomeUser = findViewById(R.id.tvWelcomeUser);
         btnAddNewTask2 = findViewById(R.id.btnAddNewTask2);
 
+
+
         // Retrieve user name passed from SignUpActivity or SignInActivity
         String userName = getIntent().getStringExtra("userName");
         if (userName != null && !userName.isEmpty()) {
@@ -49,7 +51,7 @@ public class YourTaskActivity extends AppCompatActivity {
         MaterialToolbar topAppBar = findViewById(R.id.topAppBar);
         if (btnAddNewTask2 != null) {
             btnAddNewTask2.setOnClickListener(v -> {
-                Intent intent = new Intent(YourTaskActivity.this, AddTaskActivity.class);
+                Intent intent = new Intent(YourTaskActivity.this, YourTravelActivity.class);
                 startActivity(intent);
             });
         }
@@ -85,5 +87,6 @@ public class YourTaskActivity extends AppCompatActivity {
     }
 
     }
+
 
 

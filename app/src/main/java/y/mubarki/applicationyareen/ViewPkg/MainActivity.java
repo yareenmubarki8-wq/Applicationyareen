@@ -7,6 +7,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -17,9 +18,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-
 import y.mubarki.applicationyareen.Model.AppDatabase;
 import y.mubarki.applicationyareen.Model.mysubjectstable.MySubject;
 import y.mubarki.applicationyareen.Model.mysubjectstable.MySubjectQuery;
@@ -29,6 +27,7 @@ public class MainActivity extends AppCompatActivity {
     private Button btnAddNewTask;
     private Button btnRegisterUser;
     private Button btnSignIn;
+    private Spinner spnrOperations;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,10 +35,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
-
-
-
 
         // 1. بناء قاعدة بيانات وارجاع مؤشر عليها
         AppDatabase db = AppDatabase.getDB(getApplicationContext());
@@ -59,7 +54,7 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        spnrOperations = findViewById(R.id.spnrOperations);
         btnRegisterUser = findViewById(R.id.btnRegisterUser);
         btnSignIn = findViewById(R.id.btnSignIn);
 
@@ -79,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (btnAddNewTask != null) {
             btnAddNewTask.setOnClickListener(v -> {
-                Intent i = new Intent(MainActivity.this, AddTaskActivity.class);
+                Intent i = new Intent(MainActivity.this, YourTravelActivity.class);
                 startActivity(i);
             });
         }
@@ -135,7 +130,7 @@ public class MainActivity extends AppCompatActivity {
 
     public void onClick(View view) {
         Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
-        Intent i = new Intent(MainActivity.this, AddTaskActivity.class);
+        Intent i = new Intent(MainActivity.this, YourTravelActivity.class);
         startActivity(i);
     }
 

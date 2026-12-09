@@ -115,6 +115,19 @@ public class SignUpActivity extends AppCompatActivity {
                 Toast.makeText(SignUpActivity.this, "Registration failed. Try again.", Toast.LENGTH_LONG).show();
             }
         });
-
+        userViewModel.login(email, password).observe(this, login -> {
+            if (user != null) {
+                // الخطوة 6أ: نجاح تسجيل الدخول //
+                String welcomeMsg = "Sign In successful!";
+                if (user.getFullName() != null) {
+                    welcomeMsg += " Welcome back " + user.getFullName();
+                }
+                Toast.makeText(this, welcomeMsg, Toast.LENGTH_LONG).show();
+                finish(); // إغلاق شاشة الدخول بعد النجاح
+            } else {
+                // الخطوة 6ب: فشل تسجيل الدخول //
+                Toast.makeText(this, "Invalid email or password.", Toast.LENGTH_LONG).show();
+            }
+        });
     }
 }
