@@ -249,23 +249,6 @@
                     android:textSize="14sp" />
 
             </GridLayout>
-
-            <!-- Save Preferences Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSavePreferences"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:backgroundTint="#0284C7"
-                android:text="حفظ تفضيلات السفر"
-                android:textColor="@android:color/white"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:cornerRadius="16dp"
-                app:icon="@drawable/ic_airplane_white"
-                app:iconGravity="textStart"
-                app:iconPadding="10dp"
-                app:iconTint="@android:color/white" />
-
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etBudget"
                 android:layout_width="match_parent"
