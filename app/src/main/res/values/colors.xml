@@ -2,4 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- AVIARA Brand Colors -->
+    <color name="navy_primary">#1C2B39</color>
+    <color name="navy_dark">#121E2A</color>
+    <color name="sand_bg">#FBF7F2</color>
+    <color name="sand_card">#FAF4ED</color>
+    <color name="sand_card_stroke">#E6B87D</color>
+    <color name="golden_amber">#D79B00</color>
+    <color name="warm_bronze">#E6B87D</color>
 </resources>

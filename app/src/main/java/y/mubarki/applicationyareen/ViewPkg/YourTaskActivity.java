@@ -15,15 +15,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.material.appbar.MaterialToolbar;
-
 import y.mubarki.applicationyareen.R;
 
 public class YourTaskActivity extends AppCompatActivity {
 
     private TextView tvWelcomeUser;
     private Button btnAddNewTask2;
-    private Button btnSignOut2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,30 +36,21 @@ public class YourTaskActivity extends AppCompatActivity {
         tvWelcomeUser = findViewById(R.id.tvWelcomeUser);
         btnAddNewTask2 = findViewById(R.id.btnAddNewTask2);
 
-
-
         // Retrieve user name passed from SignUpActivity or SignInActivity
         String userName = getIntent().getStringExtra("userName");
         if (userName != null && !userName.isEmpty()) {
             tvWelcomeUser.setText("Welcome, " + userName + "!");
         }
 
-        // Setup Toolbar Menu Item Listener
-        MaterialToolbar topAppBar = findViewById(R.id.topAppBar);
+        // Plan Your Travel Button
         if (btnAddNewTask2 != null) {
             btnAddNewTask2.setOnClickListener(v -> {
                 Intent intent = new Intent(YourTaskActivity.this, YourTravelActivity.class);
                 startActivity(intent);
             });
         }
-        if (btnSignOut2 != null) {
-            btnSignOut2.setOnClickListener(v -> {
-                Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(YourTaskActivity.this, SignInActivity.class);
-                startActivity(intent);
-                finish();
-            });
-        }}
+    }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main_menu, menu);
@@ -71,22 +59,26 @@ public class YourTaskActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.itmsSettings) {
-            Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
+        int id = item.getItemId();
+        if (id == R.id.itmsSettings) {
+            Intent intent = new Intent(YourTaskActivity.this, SettingsActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.itmsSignout) {
+            Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(YourTaskActivity.this, SignInActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+            return true;
+        } else if (id == R.id.itmsHistory) {
+            Intent intent = new Intent(YourTaskActivity.this, HistoryActivity.class);
+            startActivity(intent);
+            return true;
         }
-
-        if (item.getItemId() == R.id.itmsSignout) {
-            Toast.makeText(this, "Sign out", Toast.LENGTH_SHORT).show();
-        }
-
-        if (item.getItemId() == R.id.itmsHistory) {
-            Toast.makeText(this, "History", Toast.LENGTH_SHORT).show();
-        }
-
-        return true;
+        return super.onOptionsItemSelected(item);
     }
-
-    }
+}
 
 
 

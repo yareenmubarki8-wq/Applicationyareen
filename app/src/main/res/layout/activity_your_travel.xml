@@ -65,8 +65,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
+                <!-- Budget Amount Field -->
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
@@ -81,9 +83,17 @@
                     app:boxStrokeColor="#38BDF8"
                     app:hintTextColor="#38BDF8">
 
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etBudget"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"
+                        android:padding="16dp"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#93C5FD" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Currency Spinner -->
+                <!-- Currency Dropdown Field -->
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="120dp"
@@ -249,14 +259,22 @@
                     android:textSize="14sp" />
 
             </GridLayout>
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etBudget"
+
+            <!-- Save Preferences Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSavePreferences"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="numberDecimal"
-                android:padding="16dp"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#93C5FD" />
+                android:layout_height="54dp"
+                android:backgroundTint="#0284C7"
+                android:text="حفظ تفضيلات السفر"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_airplane_white"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:iconTint="@android:color/white" />
 
         </LinearLayout>
 
