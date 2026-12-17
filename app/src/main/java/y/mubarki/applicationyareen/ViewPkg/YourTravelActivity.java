@@ -1,6 +1,9 @@
 package y.mubarki.applicationyareen.ViewPkg;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -9,11 +12,13 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -22,6 +27,8 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
+import y.mubarki.applicationyareen.Model.AppDatabase;
+import y.mubarki.applicationyareen.Model.mytasksTable.MyTask;
 import y.mubarki.applicationyareen.R;
 
 public class YourTravelActivity extends AppCompatActivity {
@@ -111,6 +118,31 @@ public class YourTravelActivity extends AppCompatActivity {
         if (btnSavePreferences != null) {
             btnSavePreferences.setOnClickListener(v -> savePreferences());
         }
+
+        // Setup Theme-Styled Bottom Navigation Listener
+        BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
+        if (bottomNavigationView != null) {
+            bottomNavigationView.setSelectedItemId(R.id.nav_dashboard);
+            bottomNavigationView.setOnItemSelectedListener(item -> {
+                int itemId = item.getItemId();
+                if (itemId == R.id.nav_home) {
+                    Intent intent = new Intent(YourTravelActivity.this, YourTaskActivity.class);
+                    startActivity(intent);
+                    finish();
+                    return true;
+                } else if (itemId == R.id.nav_dashboard) {
+                    return true;
+                } else if (itemId == R.id.nav_settings) {
+                    Intent intent = new Intent(YourTravelActivity.this, SettingsActivity.class);
+                    startActivity(intent);
+                    return true;
+                } else if (itemId == R.id.ic_favorites) {
+                    Toast.makeText(YourTravelActivity.this, "Favorites", Toast.LENGTH_SHORT).show();
+                    return true;
+                }
+                return false;
+            });
+        }
     }
 
     private void showMaterialDatePicker() {
@@ -132,6 +164,30 @@ public class YourTravelActivity extends AppCompatActivity {
         });
 
         datePicker.show(getSupportFragmentManager(), "MATERIAL_DATE_PICKER");
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.itmsSettings) {
+            Intent i = new Intent(this, SettingsActivity.class);
+            startActivity(i);
+            return true;
+        }
+
+        if (item.getItemId() == R.id.itmsHistory) {
+            Toast.makeText(this, "History", Toast.LENGTH_SHORT).show();
+            Intent i = new Intent(this, HistoryActivity.class);
+            startActivity(i);
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 
     private void savePreferences() {

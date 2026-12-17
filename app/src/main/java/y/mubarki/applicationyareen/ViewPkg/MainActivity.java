@@ -104,30 +104,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.main_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.itmsSettings) {
-            Intent i = new Intent(this, SettingsActivity.class);
-            startActivity(i);
-            return true ;
-        }
-
-        if (item.getItemId() == R.id.itmsHistory) {
-            Toast.makeText(this, "History", Toast.LENGTH_SHORT).show();
-            Intent i = new Intent(this, HistoryActivity.class);
-            startActivity(i);
-            return true ;
-        }
-
-        return super.onOptionsItemSelected(item);
-    }
-
     public void onClick(View view) {
         Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
         Intent i = new Intent(MainActivity.this, YourTravelActivity.class);
